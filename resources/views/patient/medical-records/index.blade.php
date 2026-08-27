@@ -33,7 +33,7 @@
 </div>
 
 <!-- Records Grid -->
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
     @forelse($records as $rec)
         <div class="card" style="margin: 0; display: flex; flex-direction: column; justify-content: space-between;">
             <div>

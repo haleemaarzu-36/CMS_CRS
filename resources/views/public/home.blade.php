@@ -347,16 +347,29 @@
     }
 
     @media (max-width: 992px) {
-        .hero-container { grid-template-columns: 1fr; }
-        .hero-title { font-size: 2.4rem; }
-        .booking-bar-inner { grid-template-columns: 1fr 1fr; }
-        .stats-section { grid-template-columns: 1fr 1fr; }
-        .why-grid { grid-template-columns: 1fr 1fr; }
+        .hero-container { grid-template-columns: 1fr; gap: 35px; }
+        .hero-title { font-size: 2.3rem; }
+        .booking-bar-inner { grid-template-columns: 1fr 1fr; gap: 14px; }
+        .stats-section { grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px auto 60px; }
+        .why-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+        .section-container { margin-bottom: 60px; }
     }
     @media (max-width: 640px) {
-        .booking-bar-inner { grid-template-columns: 1fr; }
-        .stats-section { grid-template-columns: 1fr; }
+        .hero-section { padding: 45px 16px 55px; }
+        .hero-title { font-size: 1.85rem; }
+        .hero-subtitle { font-size: 0.95rem; margin-bottom: 25px; }
+        .hero-card { padding: 22px 18px; }
+        .hero-actions { flex-direction: column; width: 100%; }
+        .hero-actions .btn { width: 100%; justify-content: center; }
+        .quick-booking-bar { margin: 20px auto 40px; }
+        .booking-bar-inner { grid-template-columns: 1fr; padding: 18px 16px; }
+        .stats-section { grid-template-columns: 1fr 1fr; gap: 12px; margin: 30px auto 50px; }
+        .stat-box { padding: 18px 12px; }
+        .stat-number { font-size: 1.8rem; }
+        .section-title { font-size: 1.65rem; }
         .why-grid { grid-template-columns: 1fr; }
+        .why-section { padding: 50px 16px; margin-bottom: 60px; }
+        .doctors-grid { grid-template-columns: 1fr; }
     }
 </style>
 @endpush

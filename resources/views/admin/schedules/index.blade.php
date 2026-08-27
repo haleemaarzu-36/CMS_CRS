@@ -34,7 +34,7 @@
     </form>
 </div>
 
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px;">
+<div class="admin-grid-2">
     
     <!-- Slots Table -->
     <div class="card">
@@ -46,7 +46,8 @@
         </div>
 
         @if(!empty($slots) && count($slots) > 0)
-            <table class="data-table">
+            <div class="table-responsive">
+                <table class="data-table">
                 <thead>
                     <tr>
                         <th>Time Window</th>
@@ -84,6 +85,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         @else
             <div style="text-align: center; padding: 40px; color: #64748b;">
                 <p>No slots generated for this date.</p>

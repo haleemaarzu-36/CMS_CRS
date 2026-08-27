@@ -2,9 +2,25 @@
 
 @section('title', __('messages.campaign_skin_title') . ' - ' . __('messages.brand_name'))
 
+@push('styles')
+<style>
+    .campaign-hero-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 50px;
+        align-items: center;
+    }
+    @media (max-width: 992px) {
+        .campaign-hero-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+</style>
+@endpush
+
 @section('content')
 <div style="background: linear-gradient(135deg, #134e4a 0%, #064e3b 100%); color: #fff; padding: 70px 20px 90px;">
-    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center;">
+    <div class="campaign-hero-grid">
         <div>
             <span class="badge badge-primary" style="background: rgba(45, 212, 191, 0.2); color: #5eead4; margin-bottom: 15px;">
                 Advanced Dermatology & Laser Tech

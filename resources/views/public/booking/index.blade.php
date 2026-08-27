@@ -229,6 +229,17 @@
         </div>
     </div>
 
+    <!-- Authenticated Patient Header Badge -->
+    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px; color: #065f46;">
+            <i class="fa-solid fa-circle-check" style="font-size: 1.2rem; color: #10b981;"></i>
+            <span style="font-size: 0.95rem;">Booking for: <strong>{{ $currentPatient->name }}</strong> (<span dir="ltr">{{ $currentPatient->phone }}</span>)</span>
+        </div>
+        <a href="{{ route('patient.dashboard') }}" class="btn btn-outline btn-sm" style="background: #fff; font-size: 0.82rem;">
+            <i class="fa-solid fa-chart-pie"></i> {{ __('messages.patient_portal') }}
+        </a>
+    </div>
+
     <form id="booking-form" action="{{ route('booking.store') }}" method="POST">
         @csrf
 
@@ -342,30 +353,28 @@
                         <i class="fa-solid fa-user" style="color: var(--primary);"></i> 3. Patient Information
                     </h3>
 
-                    @if($currentPatient)
-                        <div class="alert alert-info" style="margin-bottom: 20px;">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>Booking as authenticated patient: <strong>{{ $currentPatient->name }}</strong> ({{ $currentPatient->phone }})</span>
-                        </div>
-                    @endif
+                    <div class="alert alert-info" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Authenticated Patient: <strong>{{ $currentPatient->name }}</strong> (<span dir="ltr">{{ $currentPatient->phone }}</span>)</span>
+                    </div>
 
                     <div style="display: flex; flex-direction: column; gap: 16px;">
                         <div>
                             <label class="form-label">{{ __('messages.patient_full_name') }} *</label>
                             <input type="text" name="patient_name" id="input-patient-name" class="bar-input" style="width: 100%;" required 
-                                   value="{{ $currentPatient?->name ?? old('patient_name') }}" placeholder="e.g. Fatima Mansoor">
+                                   value="{{ $currentPatient->name ?? old('patient_name') }}" placeholder="e.g. Fatima Mansoor">
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                             <div>
-                                <label class="form-label">{{ __('messages.patient_phone') }} *</label>
-                                <input type="tel" name="patient_phone" id="input-patient-phone" class="bar-input" style="width: 100%;" required 
-                                       value="{{ $currentPatient?->phone ?? old('patient_phone') }}" placeholder="+971 50 123 4567">
+                                <label class="form-label">{{ __('messages.patient_phone') }} <span style="font-size: 0.75rem; color: #10b981; font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Verified OTP</span></label>
+                                <input type="tel" name="patient_phone" id="input-patient-phone" class="bar-input" style="width: 100%; background: #f8fafc; cursor: not-allowed;" readonly 
+                                       value="{{ $currentPatient->phone }}">
                             </div>
                             <div>
                                 <label class="form-label">{{ __('messages.patient_email') }}</label>
                                 <input type="email" name="patient_email" class="bar-input" style="width: 100%;" 
-                                       value="{{ $currentPatient?->email ?? old('patient_email') }}" placeholder="fatima@example.com">
+                                       value="{{ $currentPatient->email ?? old('patient_email') }}" placeholder="fatima@example.com">
                             </div>
                         </div>
 

@@ -21,14 +21,14 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 25px;">
+<div class="admin-grid-2">
     
     <!-- Details Column -->
     <div>
         <div class="card">
             <h3 class="card-title" style="margin-bottom: 20px;">Appointment Details</h3>
             
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; font-size: 0.95rem; margin-bottom: 20px;">
+            <div class="form-grid-2" style="font-size: 0.95rem; margin-bottom: 20px;">
                 <div>
                     <span style="color: #64748b; font-size: 0.8rem; text-transform: uppercase; font-weight: 700;">Patient:</span>
                     <div style="font-weight: 800; font-size: 1.1rem; color: #0f172a;">{{ $appointment->patient->name }}</div>

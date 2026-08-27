@@ -26,9 +26,17 @@ class AuthController extends Controller
     /**
      * Show Patient Phone Entry Form
      */
-    public function showLoginForm(): View
+    public function showLoginForm(Request $request): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
+        if ($request->has('redirect')) {
+            Session::put('patient_auth_redirect', $request->query('redirect'));
+        }
+
         if (Auth::guard('patient')->check()) {
+            $redirect = Session::pull('patient_auth_redirect');
+            if ($redirect === 'book-appointment' || $redirect === 'booking') {
+                return redirect()->route('booking.index');
+            }
             return redirect()->route('patient.dashboard');
         }
 
@@ -76,7 +84,7 @@ class AuthController extends Controller
     /**
      * Show OTP Verification Form
      */
-    public function showVerifyForm(): View
+    public function showVerifyForm(): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
         $phone = Session::get('patient_auth_phone');
         if (!$phone) {
@@ -118,6 +126,18 @@ class AuthController extends Controller
 
         // Sync with CRM in background
         $this->crmSyncService->pushPatientToCrm($patient);
+
+        $redirect = Session::pull('patient_auth_redirect');
+        if ($redirect) {
+            if (filter_var($redirect, FILTER_VALIDATE_URL) || str_starts_with($redirect, '/')) {
+                return redirect()->to($redirect)
+                    ->with('success', __('messages.welcome_patient') . ', ' . $patient->name . '! You can now proceed with your booking.');
+            }
+            if ($redirect === 'book-appointment' || $redirect === 'booking') {
+                return redirect()->route('booking.index')
+                    ->with('success', __('messages.welcome_patient') . ', ' . $patient->name . '! You can now proceed with your booking.');
+            }
+        }
 
         return redirect()->route('patient.dashboard')
             ->with('success', __('messages.welcome_patient') . ', ' . $patient->name);

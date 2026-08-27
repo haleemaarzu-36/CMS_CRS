@@ -2,6 +2,21 @@
 
 @section('title', __('messages.about_us') . ' - ' . __('messages.brand_name'))
 
+@push('styles')
+<style>
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        margin-bottom: 80px;
+    }
+    @media (max-width: 992px) {
+        .about-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+</style>
+@endpush
+
 @section('content')
 <div style="background: linear-gradient(135deg, #042f2c, #0f766e); color: #fff; padding: 70px 20px 80px; text-align: center;">
     <div style="max-width: 800px; margin: 0 auto;">
@@ -15,7 +30,7 @@
 
 <div style="max-width: 1200px; margin: 60px auto 90px; padding: 0 20px;">
     
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 80px;">
+    <div class="about-grid">
         <div>
             <span class="badge badge-primary" style="margin-bottom: 10px;">Our Vision</span>
             <h2 style="font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 18px;">Empowering Wellness with Connected Clinical Precision</h2>

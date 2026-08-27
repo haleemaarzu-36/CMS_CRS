@@ -13,7 +13,7 @@
     </a>
 </div>
 
-<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 25px;">
+<div class="admin-grid-2">
     
     <!-- Left Column: Medical Records and Prescriptions -->
     <div>

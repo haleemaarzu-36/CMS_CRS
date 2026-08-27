@@ -16,6 +16,23 @@
         flex-wrap: wrap;
         align-items: center;
     }
+    .bar-input, .bar-select {
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        background: #f8fafc;
+        outline: none;
+    }
+    .bar-input:focus, .bar-select:focus {
+        border-color: var(--primary);
+        background: #ffffff;
+    }
+    @media (max-width: 640px) {
+        .filter-bar { padding: 16px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+        .filter-bar > div { min-width: 100% !important; }
+        .filter-bar .btn { width: 100%; justify-content: center; }
+    }
 </style>
 @endpush
 

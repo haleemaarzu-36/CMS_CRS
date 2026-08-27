@@ -176,4 +176,5 @@ return [
     'profile_updated_success' => 'Your profile information has been updated.',
     'payment_successful' => 'Payment completed successfully. Receipt has been issued.',
     'please_login_to_access' => 'Please enter your mobile phone number to access the patient portal.',
+    'login_required_to_book' => 'Please sign in or register with your mobile phone (OTP) to book an appointment.',
 ];

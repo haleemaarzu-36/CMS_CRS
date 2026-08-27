@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', __('messages.brand_name') . ' - ' . __('messages.tagline'))</title>
     
@@ -133,18 +133,20 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
         }
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 1.4rem;
+            gap: 10px;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--primary);
             letter-spacing: -0.5px;
+            white-space: nowrap;
         }
         .brand-logo i {
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             color: var(--primary-light);
         }
         .nav-links {
@@ -179,6 +181,132 @@
             gap: 12px;
         }
 
+        /* Mobile Hamburger Button */
+        .mobile-hamburger-btn {
+            display: none;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .mobile-hamburger-btn:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-color: var(--primary-light);
+        }
+
+        /* Mobile Drawer & Backdrop */
+        .app-mobile-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(2px);
+            z-index: 1040;
+        }
+        .app-mobile-backdrop.active {
+            display: block;
+        }
+        .app-mobile-drawer {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            {{ app()->getLocale() === 'ar' ? 'right: 0;' : 'left: 0;' }}
+            width: 310px;
+            max-width: 85vw;
+            background: #ffffff;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 0 30px rgba(0,0,0,0.25);
+            transform: {{ app()->getLocale() === 'ar' ? 'translateX(100%)' : 'translateX(-100%)' }};
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+        .app-mobile-drawer.open {
+            transform: translateX(0);
+        }
+        .drawer-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+        }
+        .drawer-close-btn {
+            background: #e2e8f0;
+            border: none;
+            color: #475569;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .drawer-close-btn:hover {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .drawer-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .drawer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .drawer-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+        .drawer-link:hover, .drawer-link.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .drawer-link i {
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        .drawer-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
         /* Buttons */
         .btn {
             display: inline-flex;
@@ -192,6 +320,8 @@
             cursor: pointer;
             border: 1px solid transparent;
             transition: all 0.2s ease;
+            white-space: nowrap;
+            touch-action: manipulation;
         }
         .btn-primary {
             background-color: var(--primary);
@@ -223,6 +353,10 @@
             padding: 6px 12px;
             font-size: 0.85rem;
             border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
         }
         .btn-lang:hover {
             background: #e2e8f0;
@@ -285,21 +419,21 @@
         .floating-contact-tools {
             position: fixed;
             bottom: 25px;
-            {{ app()->getLocale() === 'ar' ? 'left: 25px;' : 'right: 25px;' }}
+            {{ app()->getLocale() === 'ar' ? 'left: 20px;' : 'right: 20px;' }}
             display: flex;
             flex-direction: column;
             gap: 12px;
             z-index: 999;
         }
         .floating-btn {
-            width: 54px;
-            height: 54px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #fff;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             box-shadow: 0 6px 16px rgba(0,0,0,0.18);
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -359,31 +493,23 @@
             gap: 15px;
         }
 
-        /* Responsive Mobile Styles */
-        .mobile-toggle {
-            display: none;
-            font-size: 1.4rem;
-            cursor: pointer;
-            color: var(--text-main);
-        }
+        /* Responsive Breakpoints */
         @media (max-width: 992px) {
-            .footer-container {
-                grid-template-columns: 1fr 1fr;
-            }
-            .nav-links {
-                display: none;
-            }
-            .mobile-toggle {
-                display: block;
-            }
+            .nav-links { display: none; }
+            .mobile-hamburger-btn { display: flex; }
+            .footer-container { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .top-bar-info { gap: 12px; }
         }
         @media (max-width: 640px) {
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-            .top-bar {
-                display: none;
-            }
+            .nav-actions .btn-outline { display: none; }
+            .nav-actions .btn-primary { padding: 7px 12px; font-size: 0.82rem; }
+            .brand-logo { font-size: 1.15rem; }
+            .brand-logo i { font-size: 1.4rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 25px; }
+            .top-bar { display: none; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .floating-contact-tools { bottom: 15px; }
+            .floating-btn { width: 44px; height: 44px; font-size: 1.2rem; }
         }
     </style>
     @stack('styles')
@@ -420,11 +546,17 @@
     <!-- Main Navigation Header -->
     <header class="main-header">
         <div class="nav-container">
-            <a href="{{ route('home') }}" class="brand-logo">
-                <i class="fa-solid fa-heart-pulse"></i>
-                <span>{{ __('messages.brand_name') }}</span>
-            </a>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button type="button" class="mobile-hamburger-btn" id="btn-app-mobile-toggle" aria-label="Open Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="{{ route('home') }}" class="brand-logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>{{ __('messages.brand_name') }}</span>
+                </a>
+            </div>
 
+            <!-- Desktop Nav Links -->
             <ul class="nav-links">
                 <li><a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">{{ __('messages.home') }}</a></li>
                 <li><a href="{{ route('doctors.index') }}" class="nav-link {{ request()->routeIs('doctors.*') ? 'active' : '' }}">{{ __('messages.doctors') }}</a></li>
@@ -447,11 +579,116 @@
                 @endif
                 
                 <a href="{{ route('booking.index') }}" class="btn btn-primary">
-                    <i class="fa-regular fa-calendar-check"></i> {{ __('messages.book_appointment') }}
+                    <i class="fa-regular fa-calendar-check"></i> <span>{{ __('messages.book_appointment') }}</span>
                 </a>
             </div>
         </div>
     </header>
+
+    <!-- Mobile Slide-In Navigation Drawer -->
+    <div class="app-mobile-backdrop" id="app-mobile-backdrop"></div>
+    <div class="app-mobile-drawer" id="app-mobile-drawer">
+        <div>
+            <div class="drawer-header">
+                <a href="{{ route('home') }}" class="brand-logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>{{ __('messages.brand_name') }}</span>
+                </a>
+                <button type="button" class="drawer-close-btn" id="btn-app-mobile-close" aria-label="Close Navigation Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="drawer-body">
+                <!-- Portal & Actions Widget -->
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    @if(Auth::guard('patient')->check())
+                        <a href="{{ route('patient.dashboard') }}" class="btn btn-outline" style="width: 100%; justify-content: flex-start; padding: 12px 16px;">
+                            <i class="fa-solid fa-user-circle" style="font-size: 1.2rem;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight: 700;">{{ Auth::guard('patient')->user()->name }}</div>
+                                <div style="font-size: 0.75rem; color: #64748b;">{{ __('messages.patient_portal') }}</div>
+                            </div>
+                        </a>
+                    @else
+                        <a href="{{ route('patient.login') }}" class="btn btn-outline" style="width: 100%; justify-content: center; padding: 11px;">
+                            <i class="fa-regular fa-user"></i> {{ __('messages.patient_portal') }}
+                        </a>
+                    @endif
+
+                    <a href="{{ route('booking.index') }}" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+                        <i class="fa-regular fa-calendar-check"></i> {{ __('messages.book_appointment') }}
+                    </a>
+                </div>
+
+                <!-- Navigation Links List -->
+                <ul class="drawer-links">
+                    <li>
+                        <a href="{{ route('home') }}" class="drawer-link {{ request()->routeIs('home') ? 'active' : '' }}">
+                            <i class="fa-solid fa-house"></i>
+                            <span>{{ __('messages.home') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('doctors.index') }}" class="drawer-link {{ request()->routeIs('doctors.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <span>{{ __('messages.doctors') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('treatments.index') }}" class="drawer-link {{ request()->routeIs('treatments.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>{{ __('messages.treatments') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('campaigns.promotions') }}" class="drawer-link {{ request()->is('campaigns*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-tags"></i>
+                            <span>{{ __('messages.campaigns') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('branches.index') }}" class="drawer-link {{ request()->routeIs('branches.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-building"></i>
+                            <span>{{ __('messages.branches') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('about') }}" class="drawer-link {{ request()->routeIs('about') ? 'active' : '' }}">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>{{ __('messages.about_us') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('contact') }}" class="drawer-link {{ request()->routeIs('contact') ? 'active' : '' }}">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>{{ __('messages.contact_us') }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('faq') }}" class="drawer-link {{ request()->routeIs('faq') ? 'active' : '' }}">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span>{{ __('messages.faq') }}</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Language Switcher -->
+                <div style="padding-top: 10px; border-top: 1px solid var(--border);">
+                    <a href="{{ route('lang.switch', app()->getLocale() === 'ar' ? 'en' : 'ar') }}" class="btn-lang" style="width: 100%; justify-content: center; padding: 10px;">
+                        <i class="fa-solid fa-globe"></i> {{ __('messages.switch_language') }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="drawer-footer">
+            <div><i class="fa-solid fa-phone" style="color: var(--primary);"></i> {{ env('CLINIC_PHONE', '+971 4 800 2798') }}</div>
+            <div><i class="fa-solid fa-clock" style="color: var(--primary);"></i> 8:00 AM - 10:00 PM (Daily)</div>
+            <div><i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> Dubai Healthcare City, UAE</div>
+        </div>
+    </div>
 
     <!-- Global Flash Alerts -->
     <div class="alert-container">
@@ -564,8 +801,37 @@
         </div>
     </footer>
 
-    <!-- Call Tracking Script -->
+    <!-- Mobile Drawer Script -->
     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('btn-app-mobile-toggle');
+            const closeBtn = document.getElementById('btn-app-mobile-close');
+            const drawer = document.getElementById('app-mobile-drawer');
+            const backdrop = document.getElementById('app-mobile-backdrop');
+
+            function openDrawer() {
+                if (drawer) drawer.classList.add('open');
+                if (backdrop) backdrop.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawer() {
+                if (drawer) drawer.classList.remove('open');
+                if (backdrop) backdrop.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+            if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+            // Auto-close on drawer link click
+            const links = document.querySelectorAll('.drawer-link');
+            links.forEach(function(l) {
+                l.addEventListener('click', closeDrawer);
+            });
+        });
+
         function trackCall(phoneNumber) {
             fetch('{{ route("api.call.track") }}', {
                 method: 'POST',

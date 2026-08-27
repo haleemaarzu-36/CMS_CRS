@@ -18,7 +18,7 @@
         @csrf
 
         <div style="display: flex; flex-direction: column; gap: 18px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+            <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label">Doctor Name (English) *</label>
                     <input type="text" name="name_en" class="form-control" required value="{{ old('name_en', $doctor->name_en) }}">
@@ -29,7 +29,7 @@
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+            <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label">Professional Title (English) *</label>
                     <input type="text" name="title_en" class="form-control" required value="{{ old('title_en', $doctor->title_en) }}">
@@ -40,7 +40,7 @@
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;">
+            <div class="form-grid-3">
                 <div class="form-group">
                     <label class="form-label">Branch *</label>
                     <select name="branch_id" class="form-control" required>
@@ -74,7 +74,7 @@
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+            <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label">Biography (English)</label>
                     <textarea name="bio_en" rows="3" class="form-control">{{ old('bio_en', $doctor->bio_en) }}</textarea>

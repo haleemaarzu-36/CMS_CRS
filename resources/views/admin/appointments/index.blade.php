@@ -52,76 +52,78 @@
 
 <!-- Appointments Table -->
 <div class="card">
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>Booking Ref #</th>
-                <th>Appointment Date & Time</th>
-                <th>Patient Details</th>
-                <th>Doctor & Branch</th>
-                <th>Status</th>
-                <th>Payment</th>
-                <th>CRM Sync</th>
-                <th style="text-align: right;">Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($appointments as $apt)
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
                 <tr>
-                    <td style="font-weight: 700; color: var(--primary);">
-                        #{{ $apt->appointment_number }}
-                    </td>
-                    <td>
-                        <strong style="color: #0f172a;">{{ $apt->appointment_datetime->format('d M Y') }}</strong>
-                        <div style="font-size: 0.8rem; color: #64748b;">{{ $apt->appointment_datetime->format('h:i A') }}</div>
-                    </td>
-                    <td>
-                        <strong>{{ $apt->patient->name }}</strong>
-                        <div style="font-size: 0.8rem; color: #64748b;">{{ $apt->patient->phone }}</div>
-                    </td>
-                    <td>
-                        <div>Dr. {{ $apt->doctor->name_en }}</div>
-                        <div style="font-size: 0.75rem; color: #64748b;">{{ $apt->branch->name_en }}</div>
-                    </td>
-                    <td>
-                        <span class="badge {{ $apt->status_badge_class }}">{{ ucfirst($apt->status) }}</span>
-                    </td>
-                    <td>
-                        <span class="badge {{ $apt->payment_status === 'paid' ? 'badge-success' : 'badge-warning' }}">
-                            {{ ucfirst($apt->payment_status) }}
-                        </span>
-                    </td>
-                    <td>
-                        @if($apt->crm_appointment_id)
-                            <span class="badge badge-success" title="Synced with CRM ({{ $apt->crm_appointment_id }})">
-                                <i class="fa-solid fa-check-double"></i> Synced
+                    <th>Booking Ref #</th>
+                    <th>Appointment Date & Time</th>
+                    <th>Patient Details</th>
+                    <th>Doctor & Branch</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>CRM Sync</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($appointments as $apt)
+                    <tr>
+                        <td style="font-weight: 700; color: var(--primary);">
+                            #{{ $apt->appointment_number }}
+                        </td>
+                        <td>
+                            <strong style="color: #0f172a;">{{ $apt->appointment_datetime->format('d M Y') }}</strong>
+                            <div style="font-size: 0.8rem; color: #64748b;">{{ $apt->appointment_datetime->format('h:i A') }}</div>
+                        </td>
+                        <td>
+                            <strong>{{ $apt->patient->name }}</strong>
+                            <div style="font-size: 0.8rem; color: #64748b;">{{ $apt->patient->phone }}</div>
+                        </td>
+                        <td>
+                            <div>Dr. {{ $apt->doctor->name_en }}</div>
+                            <div style="font-size: 0.75rem; color: #64748b;">{{ $apt->branch->name_en }}</div>
+                        </td>
+                        <td>
+                            <span class="badge {{ $apt->status_badge_class }}">{{ ucfirst($apt->status) }}</span>
+                        </td>
+                        <td>
+                            <span class="badge {{ $apt->payment_status === 'paid' ? 'badge-success' : 'badge-warning' }}">
+                                {{ ucfirst($apt->payment_status) }}
                             </span>
-                        @else
-                            <form action="{{ route('admin.appointments.push_crm', $apt->id) }}" method="POST">
-                                @csrf
-                                <button type="submit" class="btn btn-outline btn-sm" style="color: #d97706; font-size: 0.7rem; padding: 2px 6px;">
-                                    <i class="fa-solid fa-upload"></i> Sync Now
-                                </button>
-                            </form>
-                        @endif
-                    </td>
-                    <td style="text-align: right;">
-                        <a href="{{ route('admin.appointments.show', $apt->id) }}" class="btn btn-outline btn-sm">
-                            Inspect
-                        </a>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="8" style="text-align: center; padding: 40px; color: #64748b;">
-                        No appointments found matching your filter criteria.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                        </td>
+                        <td>
+                            @if($apt->crm_appointment_id)
+                                <span class="badge badge-success" title="Synced with CRM ({{ $apt->crm_appointment_id }})">
+                                    <i class="fa-solid fa-check-double"></i> Synced
+                                </span>
+                            @else
+                                <form action="{{ route('admin.appointments.push_crm', $apt->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-outline btn-sm" style="color: #d97706; font-size: 0.7rem; padding: 2px 6px;">
+                                        <i class="fa-solid fa-upload"></i> Sync Now
+                                    </button>
+                                </form>
+                            @endif
+                        </td>
+                        <td style="text-align: right;">
+                            <a href="{{ route('admin.appointments.show', $apt->id) }}" class="btn btn-outline btn-sm">
+                                Inspect
+                            </a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px; color: #64748b;">
+                            No appointments found matching your filter criteria.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 
-    <div style="margin-top: 20px;">
+    <div style="margin-top: 15px;">
         {{ $appointments->withQueryString()->links() }}
     </div>
 </div>

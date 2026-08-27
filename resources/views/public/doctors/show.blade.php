@@ -2,11 +2,51 @@
 
 @section('title', 'Dr. ' . $doctor->name . ' - ' . __('messages.brand_name'))
 
+@push('styles')
+<style>
+    .doctor-profile-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 40px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 40px;
+        display: grid;
+        grid-template-columns: 240px 1fr auto;
+        gap: 35px;
+        align-items: center;
+    }
+    .doctor-profile-layout {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 35px;
+    }
+    .doctor-fee-box {
+        text-align: center;
+        border-left: 1px solid #f1f5f9;
+        padding-left: 30px;
+    }
+    [dir="rtl"] .doctor-fee-box {
+        border-left: none;
+        border-right: 1px solid #f1f5f9;
+        padding-left: 0;
+        padding-right: 30px;
+    }
+    @media (max-width: 992px) {
+        .doctor-profile-card { grid-template-columns: 1fr; text-align: center; padding: 25px 20px; gap: 20px; }
+        .doctor-profile-card .badge { justify-content: center; }
+        .doctor-profile-card > div:first-child { margin: 0 auto; }
+        .doctor-fee-box { border-left: none !important; border-right: none !important; padding: 0 !important; border-top: 1px solid #f1f5f9; padding-top: 20px !important; }
+        .doctor-profile-layout { grid-template-columns: 1fr; }
+    }
+</style>
+@endpush
+
 @section('content')
 <div style="max-width: 1200px; margin: 40px auto 90px; padding: 0 20px;">
 
     <!-- Doctor Header Profile Card -->
-    <div style="background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-sm); margin-bottom: 40px; display: grid; grid-template-columns: 240px 1fr auto; gap: 35px; align-items: center;">
+    <div class="doctor-profile-card">
         
         <div style="width: 220px; height: 220px; border-radius: var(--radius-md); background: linear-gradient(135deg, #0f766e, #115e59); display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 5rem; box-shadow: var(--shadow-md);">
             <i class="fa-solid fa-user-doctor"></i>
@@ -32,7 +72,7 @@
             </div>
         </div>
 
-        <div style="text-align: center; border-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }}: 1px solid #f1f5f9; padding-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }}: 30px;">
+        <div class="doctor-fee-box">
             <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 4px;">{{ __('messages.consultation_fee') }}</div>
             <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 15px;">
                 AED {{ number_format($doctor->consultation_fee, 2) }}
@@ -44,7 +84,7 @@
     </div>
 
     <!-- Two-column Content -->
-    <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 35px;">
+    <div class="doctor-profile-layout">
         
         <!-- Left: Biography, Qualifications, Certifications -->
         <div>

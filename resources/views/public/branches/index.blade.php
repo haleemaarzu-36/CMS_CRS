@@ -13,7 +13,7 @@
         </p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
         @foreach($branches as $branch)
             <div style="background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
                 <div style="height: 180px; background: linear-gradient(135deg, #042f2c, #0f766e); color: #fff; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">

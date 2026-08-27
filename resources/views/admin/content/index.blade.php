@@ -19,7 +19,7 @@
 
             <form action="{{ route('admin.content.update', $c->id) }}" method="POST">
                 @csrf
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-grid-2">
                     <div>
                         <label class="form-label">English Content</label>
                         <textarea name="content_en" rows="3" class="form-control">{{ $c->content_en }}</textarea>

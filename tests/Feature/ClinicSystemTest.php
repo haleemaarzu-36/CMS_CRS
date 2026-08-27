@@ -88,24 +88,44 @@ class ClinicSystemTest extends TestCase
     }
 
     /**
-     * Test appointment booking wizard and real-time CRM slot availability.
+     * Test appointment booking wizard enforces mandatory login and creates booking for authenticated patient.
      */
     public function test_appointment_booking_flow(): void
     {
         $doctor = Doctor::first();
         $this->assertNotNull($doctor);
 
-        // Check available slots API
-        $responseSlots = $this->getJson("/api/doctors/{$doctor->id}/available-slots?date=" . Carbon::today()->format('Y-m-d'));
-        $responseSlots->assertStatus(200);
-        $responseSlots->assertJsonStructure(['success', 'doctor', 'date', 'slots']);
+        // 1. Unauthenticated guest trying to visit booking page is redirected to login
+        $responseGuest = $this->get('/book-appointment');
+        $responseGuest->assertRedirect('/patient/login?redirect=book-appointment');
 
-        // Submit new appointment
+        // 2. Unauthenticated guest trying to post booking is blocked and redirected to login
+        $guestBooking = [
+            'doctor_id' => $doctor->id,
+            'branch_id' => $doctor->branch_id,
+            'patient_name' => 'Unauth Patient',
+            'patient_phone' => '+971509998877',
+            'slot_date' => Carbon::today()->addDays(3)->format('Y-m-d'),
+            'slot_time' => '11:00:00',
+            'payment_method' => 'clinic_counter',
+        ];
+        $responseUnauth = $this->post('/book-appointment/submit', $guestBooking);
+        $responseUnauth->assertRedirect('/patient/login?redirect=book-appointment');
+
+        // 3. Authenticated patient accesses booking page
+        $patient = Patient::first();
+        $this->assertNotNull($patient);
+
+        $responseAuthBooking = $this->actingAs($patient, 'patient')->get('/book-appointment');
+        $responseAuthBooking->assertStatus(200);
+        $responseAuthBooking->assertSee($patient->name);
+
+        // 4. Authenticated patient submits appointment booking
         $bookingData = [
             'doctor_id' => $doctor->id,
             'branch_id' => $doctor->branch_id,
-            'patient_name' => 'Omar Test Patient',
-            'patient_phone' => '+971509998877',
+            'patient_name' => $patient->name,
+            'patient_phone' => $patient->phone,
             'patient_email' => 'omar.test@example.com',
             'slot_date' => Carbon::today()->addDays(3)->format('Y-m-d'),
             'slot_time' => '11:00:00',
@@ -113,15 +133,11 @@ class ClinicSystemTest extends TestCase
             'payment_method' => 'clinic_counter',
         ];
 
-        $responseBooking = $this->post('/book-appointment/submit', $bookingData);
+        $responseBooking = $this->actingAs($patient, 'patient')->post('/book-appointment/submit', $bookingData);
         $responseBooking->assertRedirect();
 
-        $this->assertDatabaseHas('patients', [
-            'phone' => '+971509998877',
-            'name' => 'Omar Test Patient',
-        ]);
-
         $this->assertDatabaseHas('appointments', [
+            'patient_id' => $patient->id,
             'doctor_id' => $doctor->id,
             'patient_notes' => 'Consultation for skin glow treatment',
         ]);
@@ -198,6 +214,32 @@ class ClinicSystemTest extends TestCase
         // Admin CRM audit logs
         $responseCrmLogs = $this->actingAs($admin)->get('/admin/crm-logs');
         $responseCrmLogs->assertStatus(200);
+    }
+
+    /**
+     * Test patient login redirect back to booking flow.
+     */
+    public function test_patient_login_with_booking_redirect(): void
+    {
+        $patient = Patient::first();
+        $this->assertNotNull($patient);
+
+        // Access login with redirect query
+        $responseLogin = $this->get('/patient/login?redirect=book-appointment');
+        $responseLogin->assertStatus(200);
+        $responseLogin->assertSessionHas('patient_auth_redirect', 'book-appointment');
+
+        // Send OTP
+        $this->post('/patient/send-otp', ['phone' => $patient->phone]);
+        $patient->refresh();
+        $otp = $patient->otp_code ?: '123456';
+
+        // Verify OTP and assert redirect to booking page
+        $responseVerify = $this->post('/patient/verify-otp', [
+            'phone' => $patient->phone,
+            'otp' => $otp,
+        ]);
+        $responseVerify->assertRedirect('/book-appointment');
     }
 
     /**

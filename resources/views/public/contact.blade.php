@@ -2,6 +2,35 @@
 
 @section('title', __('messages.contact_us') . ' - ' . __('messages.brand_name'))
 
+@push('styles')
+<style>
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+    }
+    .contact-input-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    .contact-form-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 40px;
+        box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 992px) {
+        .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 640px) {
+        .contact-input-grid { grid-template-columns: 1fr; }
+        .contact-form-card { padding: 24px 18px; }
+    }
+</style>
+@endpush
+
 @section('content')
 <div style="max-width: 1200px; margin: 40px auto 90px; padding: 0 20px;">
     
@@ -13,10 +42,10 @@
         </p>
     </div>
 
-    <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px;">
+    <div class="contact-grid">
         
         <!-- Contact Form -->
-        <div style="background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-sm);">
+        <div class="contact-form-card">
             <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; color: #0f172a;">Send Us a Message</h3>
             
             <form action="{{ route('lead.submit') }}" method="POST">
@@ -27,7 +56,7 @@
                         <label class="form-label">{{ __('messages.patient_full_name') }} *</label>
                         <input type="text" name="name" class="bar-input" style="width: 100%;" required placeholder="Your full name">
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="contact-input-grid">
                         <div>
                             <label class="form-label">{{ __('messages.patient_phone') }} *</label>
                             <input type="tel" name="phone" class="bar-input" style="width: 100%;" required placeholder="+971 50 ...">

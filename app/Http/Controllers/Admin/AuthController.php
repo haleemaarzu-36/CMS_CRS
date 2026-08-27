@@ -12,7 +12,7 @@ class AuthController extends Controller
     /**
      * Show Admin Login Form
      */
-    public function showLoginForm(): View
+    public function showLoginForm(): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
         if (Auth::check()) {
             return redirect()->route('admin.dashboard');

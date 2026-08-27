@@ -2,9 +2,30 @@
 
 @section('title', __('messages.campaign_botox_title') . ' - ' . __('messages.brand_name'))
 
+@push('styles')
+<style>
+    .campaign-hero-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 50px;
+        align-items: center;
+    }
+    .campaign-features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+    @media (max-width: 992px) {
+        .campaign-hero-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+</style>
+@endpush
+
 @section('content')
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 70px 20px 90px;">
-    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center;">
+    <div class="campaign-hero-grid">
         <div>
             <span class="badge badge-primary" style="background: rgba(20, 184, 166, 0.2); color: #2dd4bf; margin-bottom: 15px;">
                 Specialist Aesthetic Campaign
@@ -62,7 +83,7 @@
 <div style="max-width: 1200px; margin: 60px auto 90px; padding: 0 20px;">
     <h2 style="font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 40px;">Why Arzu Clinic for Botox?</h2>
     
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+    <div class="campaign-features-grid">
         <div class="card" style="text-align: center; padding: 30px;">
             <i class="fa-solid fa-user-doctor" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
             <h4 style="font-weight: 700; margin-bottom: 8px;">Board-Certified Specialists Only</h4>

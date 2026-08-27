@@ -34,10 +34,17 @@ class AppointmentBookingController extends Controller
     }
 
     /**
-     * Display the Appointment Booking Engine
+     * Display the Appointment Booking Engine (Requires Patient Authentication)
      */
-    public function index(Request $request): View
+    public function index(Request $request): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
+        // Enforce mandatory patient login
+        if (!Auth::guard('patient')->check()) {
+            \Illuminate\Support\Facades\Session::put('patient_auth_redirect', $request->fullUrl());
+            return redirect()->route('patient.login', ['redirect' => 'book-appointment'])
+                ->with('info', __('messages.login_required_to_book'));
+        }
+
         $branches = Branch::where('is_active', true)->get();
         $doctors = Doctor::where('is_available', true)->with(['branch', 'specializations'])->get();
         $specializations = Specialization::where('is_active', true)->get();
@@ -48,7 +55,7 @@ class AppointmentBookingController extends Controller
         $selectedTreatmentId = $request->query('treatment_id');
         $selectedDate = $request->query('date', Carbon::today()->format('Y-m-d'));
 
-        // If patient is currently logged in, pre-fill details
+        // Patient is authenticated
         $currentPatient = Auth::guard('patient')->user();
 
         return view('public.booking.index', compact(
@@ -132,6 +139,13 @@ class AppointmentBookingController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::guard('patient')->check()) {
+            return redirect()->route('patient.login', ['redirect' => 'book-appointment'])
+                ->with('error', __('messages.login_required_to_book'));
+        }
+
+        $patient = Auth::guard('patient')->user();
+
         $validated = $request->validate([
             'branch_id' => 'required|exists:branches,id',
             'doctor_id' => 'required|exists:doctors,id',
@@ -139,7 +153,7 @@ class AppointmentBookingController extends Controller
             'slot_date' => 'required|date',
             'slot_time' => 'required',
             'patient_name' => 'required|string|max:255',
-            'patient_phone' => 'required|string|max:30',
+            'patient_phone' => 'nullable|string|max:30',
             'patient_email' => 'nullable|email|max:255',
             'patient_notes' => 'nullable|string|max:1000',
             'payment_method' => 'required|in:clinic_counter,card_online,apple_pay',
@@ -150,19 +164,12 @@ class AppointmentBookingController extends Controller
 
         DB::beginTransaction();
         try {
-            // 1. Find or create patient record
-            $patient = Patient::firstOrCreate(
-                ['phone' => $validated['patient_phone']],
-                [
-                    'name' => $validated['patient_name'],
-                    'email' => $validated['patient_email'],
-                    'preferred_language' => app()->getLocale(),
-                ]
-            );
-
-            // Update patient name/email if provided and not previously set
+            // Update patient name or email if provided
             if ($validated['patient_name'] && $patient->name !== $validated['patient_name']) {
                 $patient->update(['name' => $validated['patient_name']]);
+            }
+            if (!empty($validated['patient_email']) && $patient->email !== $validated['patient_email']) {
+                $patient->update(['email' => $validated['patient_email']]);
             }
 
             // Sync patient to CRM

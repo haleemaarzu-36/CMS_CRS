@@ -15,7 +15,7 @@
         </p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
         
         <!-- Package 1 -->
         <div style="background: #ffffff; border: 2px solid var(--primary); border-radius: var(--radius-lg); padding: 35px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between;">

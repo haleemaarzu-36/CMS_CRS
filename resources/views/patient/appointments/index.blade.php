@@ -24,25 +24,25 @@
     @if($upcomingAppointments->isNotEmpty())
         <div style="display: flex; flex-direction: column; gap: 16px;">
             @foreach($upcomingAppointments as $apt)
-                <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                     <div>
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                             <span class="badge {{ $apt->status_badge_class }}">{{ ucfirst($apt->status) }}</span>
                             <span style="font-size: 0.85rem; font-weight: 700; color: #64748b;">#{{ $apt->appointment_number }}</span>
                             <span class="badge badge-secondary" style="font-size: 0.7rem;"><i class="fa-solid fa-link"></i> CRM Synced</span>
                         </div>
-                        <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-bottom: 4px;">
-                            Dr. {{ $apt->doctor->name }} <span style="font-weight: 400; font-size: 0.9rem; color: #64748b;">({{ $apt->doctor->title }})</span>
+                        <h3 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-bottom: 4px;">
+                            Dr. {{ $apt->doctor->name }} <span style="font-weight: 400; font-size: 0.85rem; color: #64748b;">({{ $apt->doctor->title }})</span>
                         </h3>
-                        <div style="font-size: 0.95rem; color: var(--primary); font-weight: 700; margin-bottom: 6px;">
+                        <div style="font-size: 0.9rem; color: var(--primary); font-weight: 700; margin-bottom: 4px;">
                             <i class="fa-regular fa-clock"></i> {{ $apt->appointment_datetime->format('l, d M Y - h:i A') }}
                         </div>
-                        <div style="font-size: 0.85rem; color: #64748b;">
-                            <i class="fa-solid fa-location-dot"></i> {{ $apt->branch->name }} • {{ $apt->branch->address }}
+                        <div style="font-size: 0.82rem; color: #64748b;">
+                            <i class="fa-solid fa-location-dot"></i> {{ $apt->branch->name }}
                         </div>
                     </div>
 
-                    <div style="display: flex; gap: 10px;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; width: auto;">
                         <button type="button" class="btn btn-outline btn-sm" 
                                 onclick="openRescheduleModal({{ $apt->id }}, '{{ $apt->doctor->name }}', {{ $apt->doctor_id }}, '{{ $apt->appointment_datetime->format('Y-m-d') }}')">
                             <i class="fa-solid fa-arrows-rotate"></i> {{ __('messages.reschedule') }}
@@ -56,8 +56,9 @@
             @endforeach
         </div>
     @else
-        <div style="text-align: center; padding: 40px; color: #64748b;">
+        <div style="text-align: center; padding: 35px 20px; color: #64748b;">
             <p>You have no upcoming appointments scheduled.</p>
+            <a href="{{ route('booking.index') }}" class="btn btn-primary btn-sm" style="margin-top: 14px;">Book Consultation</a>
         </div>
     @endif
 </div>
@@ -71,41 +72,43 @@
     </div>
 
     @if($pastAppointments->isNotEmpty())
-        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
-            <thead>
-                <tr style="border-bottom: 1px solid var(--border); color: #64748b; font-size: 0.8rem; text-transform: uppercase;">
-                    <th style="padding: 12px 10px;">{{ __('messages.date') }}</th>
-                    <th style="padding: 12px 10px;">{{ __('messages.doctor') }}</th>
-                    <th style="padding: 12px 10px;">{{ __('messages.branch') }}</th>
-                    <th style="padding: 12px 10px;">{{ __('messages.status') }}</th>
-                    <th style="padding: 12px 10px;">{{ __('messages.payment_status') }}</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($pastAppointments as $past)
-                    <tr style="border-bottom: 1px solid #f1f5f9;">
-                        <td style="padding: 14px 10px; font-weight: 600;">
-                            {{ $past->appointment_datetime->format('M d, Y - h:i A') }}
-                        </td>
-                        <td style="padding: 14px 10px;">
-                            Dr. {{ $past->doctor->name }}
-                        </td>
-                        <td style="padding: 14px 10px; color: #64748b;">
-                            {{ $past->branch->name }}
-                        </td>
-                        <td style="padding: 14px 10px;">
-                            <span class="badge {{ $past->status_badge_class }}">{{ ucfirst($past->status) }}</span>
-                        </td>
-                        <td style="padding: 14px 10px;">
-                            <span class="badge {{ $past->payment_status === 'paid' ? 'badge-success' : 'badge-secondary' }}">
-                                {{ ucfirst($past->payment_status) }}
-                            </span>
-                        </td>
+        <div class="table-responsive">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--border); color: #64748b; font-size: 0.8rem; text-transform: uppercase;">
+                        <th style="padding: 12px 10px;">{{ __('messages.date') }}</th>
+                        <th style="padding: 12px 10px;">{{ __('messages.doctor') }}</th>
+                        <th style="padding: 12px 10px;">{{ __('messages.branch') }}</th>
+                        <th style="padding: 12px 10px;">{{ __('messages.status') }}</th>
+                        <th style="padding: 12px 10px;">{{ __('messages.payment_status') }}</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
-        <div style="margin-top: 20px;">
+                </thead>
+                <tbody>
+                    @foreach($pastAppointments as $past)
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 14px 10px; font-weight: 600;">
+                                {{ $past->appointment_datetime->format('M d, Y - h:i A') }}
+                            </td>
+                            <td style="padding: 14px 10px;">
+                                Dr. {{ $past->doctor->name }}
+                            </td>
+                            <td style="padding: 14px 10px; color: #64748b;">
+                                {{ $past->branch->name }}
+                            </td>
+                            <td style="padding: 14px 10px;">
+                                <span class="badge {{ $past->status_badge_class }}">{{ ucfirst($past->status) }}</span>
+                            </td>
+                            <td style="padding: 14px 10px;">
+                                <span class="badge {{ $past->payment_status === 'paid' ? 'badge-success' : 'badge-secondary' }}">
+                                    {{ ucfirst($past->payment_status) }}
+                                </span>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 15px;">
             {{ $pastAppointments->links() }}
         </div>
     @else
